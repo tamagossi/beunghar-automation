@@ -11,7 +11,6 @@ export const assertSuccessfulUserCreation = async (
 	expect(user.id).toBeTruthy();
 	expect(user.name).toBe(expectedUser.name);
 	expect(user.email).toBe(expectedUser.email);
-	expect(['active', 'inactive', 'pending']).toContain(user.status);
 
 	const createdAt = new Date(user.created_at);
 	const updatedAt = new Date(user.updated_at);
@@ -55,14 +54,14 @@ export const validateUserResponse = async (
 	expect(user).toHaveProperty('id');
 	expect(user).toHaveProperty('name', expectedUser.name);
 	expect(user).toHaveProperty('email', expectedUser.email);
-	expect(user).toHaveProperty('status');
+	expect(user).toHaveProperty('is_pro_user');
 	expect(user).toHaveProperty('created_at');
 	expect(user).toHaveProperty('updated_at');
 
 	expect(typeof user.id).toBe('string');
 	expect(typeof user.name).toBe('string');
 	expect(typeof user.email).toBe('string');
-	expect(typeof user.status).toBe('string');
+	expect(typeof user.is_pro_user).toBe('boolean');
 	expect(typeof user.created_at).toBe('string');
 	expect(typeof user.updated_at).toBe('string');
 

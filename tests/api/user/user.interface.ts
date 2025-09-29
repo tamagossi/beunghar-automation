@@ -8,7 +8,7 @@ export interface UserResponse {
 	id: string;
 	name: string;
 	email: string;
-	status: 'active' | 'inactive' | 'pending';
+	is_pro_user: boolean;
 	created_at: string;
 	updated_at: string;
 }
